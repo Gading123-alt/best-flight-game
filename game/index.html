@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terbang Nusantara — Flight Game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b2a4a; font-family: system-ui, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pad { position: fixed; bottom: 10px; display: flex; gap: 8px; z-index: 5; }
+  .pad.left { left: 10px; }
+  .pad.right { right: 10px; }
+  .pad button {
+    width: 56px; height: 56px; border-radius: 12px; border: 2px solid rgba(255,255,255,.7);
+    background: rgba(11,42,74,.55); color: #fff; font-size: 22px; font-weight: bold;
+    cursor: pointer; user-select: none;
+  }
+  .pad button:active { background: rgba(255,176,0,.7); }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Terbang Nusantara: terbangkan pesawat kecil melintasi kepulauan Indonesia, lewati cincin, antar kargo, dan mendarat di landasan pulau"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="pad left">
+  <button id="btn-down" title="Turun (panah bawah)">▼</button>
+  <button id="btn-up" title="Naik (panah atas)">▲</button>
+</div>
+<div class="pad right">
+  <button id="btn-thr-down" title="Kurangi gas (panah kiri)">−</button>
+  <button id="btn-thr-up" title="Tambah gas (panah kanan)">+</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
